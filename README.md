@@ -39,6 +39,8 @@ Un commit que diga `Closes #12` cierra la tarea 12 y la pasa a Hecho al llegar a
 - **No tiene app de móvil ni versión web.** Cada uno la abre en su ordenador. Desde el móvil, las tareas se ven en GitHub.
 - **El recordatorio de las 72 horas no sale mientras nadie mire Cordada.** Sale en cuanto alguien del equipo la abre o
   vuelve a su pestaña.
+- **No está pensada para organizaciones grandes.** Lee hasta 50 repos (los que han cambiado más recientemente), 50 personas y
+  1.000 tareas del tablero, contando las terminadas. Lo que pase de ahí no sale, y Cordada no avisa.
 - **Solo está en castellano**, y para usarla en equipo cada persona necesita su cuenta de GitHub.
 
 ## Móntala para tu equipo
@@ -79,7 +81,11 @@ propio repo, con la visibilidad que tenga.
 Dos permisos que revisar, para que los demás puedan mover y asignar tareas:
 
 - en el tablero, *Settings → Manage access*: rol **Write** para los miembros;
-- en la organización, *Settings → Member privileges*: permiso base **Write** en los repositorios.
+- en el repo de tu Cordada y en cada repo que lleve tareas, *Settings → Collaborators and teams*: rol **Write** para
+  quien vaya a usarla. No hace falta dar escritura en los demás repos de la organización.
+
+**Da ese permiso solo a gente de confianza.** Cordada se actualiza sola al arrancar, así que quien puede escribir en el
+repo de tu Cordada puede meter código que se ejecutará en los ordenadores de todo el equipo.
 
 **El resto del equipo**, desde dentro de la organización:
 
