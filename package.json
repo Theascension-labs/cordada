@@ -1,0 +1,14 @@
+{
+  "name": "cordada",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cordada: el tablero de tareas y peticiones de un equipo pequeño, sobre GitHub",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node scripts/arrancar.js --abrir",
+    "demo": "node server.js --demo --abrir",
+    "setup": "node scripts/setup.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Cordada: tres nodos atados a la misma cuerda suben una cumbre en Λ. -->
+<defs>
+  <radialGradient id="fondo" cx="0.5" cy="0.28" r="0.8">
+    <stop offset="0" stop-color="#241B4A"/><stop offset="0.55" stop-color="#171329"/><stop offset="1" stop-color="#080711"/>
+  </radialGradient>
+  <linearGradient id="cuerda" x1="0" y1="1" x2="0.6" y2="0">
+    <stop offset="0" stop-color="#22D9FF" stop-opacity="0.75"/><stop offset="1" stop-color="#22D9FF"/>
+  </linearGradient>
+  <linearGradient id="arista" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#C97BFF"/><stop offset="1" stop-color="#A72BFF" stop-opacity="0.85"/>
+  </linearGradient>
+  <linearGradient id="caraL" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A72BFF" stop-opacity="0.30"/><stop offset="1" stop-color="#A72BFF" stop-opacity="0.04"/>
+  </linearGradient>
+  <linearGradient id="caraR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A72BFF" stop-opacity="0.55"/><stop offset="1" stop-color="#A72BFF" stop-opacity="0.10"/>
+  </linearGradient>
+  <filter id="brillo" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="11" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="halo" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/>
+  </filter>
+  <clipPath id="cuerpo"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+</defs>
+
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#fondo)" filter="url(#sombra)"/>
+<g clip-path="url(#cuerpo)">
+  <!-- trama sutil de triángulos -->
+  <g stroke="#F5F2FF" stroke-opacity="0.045" stroke-width="2">
+    <path d="M100 300 L400 820 M100 560 L330 960 M260 100 L740 930 M520 100 L924 800 M780 100 L924 350"/>
+    <path d="M924 300 L624 820 M924 560 L694 960 M764 100 L284 930 M504 100 L100 800 M244 100 L100 350"/>
+  </g>
+  <!-- estrellas -->
+  <g fill="#F5F2FF">
+    <circle cx="232" cy="236" r="3.5" opacity="0.55"/><circle cx="790" cy="214" r="3" opacity="0.45"/>
+    <circle cx="700" cy="318" r="2.5" opacity="0.35"/><circle cx="318" cy="352" r="2.5" opacity="0.3"/>
+    <circle cx="850" cy="420" r="2" opacity="0.3"/>
+  </g>
+
+  <g transform="translate(0,4)">
+    <!-- montaña del fondo -->
+    <path d="M610 776 L740 556 L866 776" fill="#171329" stroke="#2A2352" stroke-width="8" stroke-linejoin="round"/>
+    <!-- montaña principal en Λ con dos caras -->
+    <path d="M250 776 L512 316 L774 776 Z" fill="#120F24"/>
+    <path d="M250 776 L512 316 L556 776 Z" fill="url(#caraL)"/>
+    <path d="M512 316 L774 776 L556 776 Z" fill="url(#caraR)"/>
+    <path d="M512 316 L556 776" stroke="#A72BFF" stroke-opacity="0.35" stroke-width="5"/>
+    <!-- línea de base -->
+    <path d="M176 776 L866 776" stroke="#2A2352" stroke-width="8" stroke-linecap="round"/>
+    <!-- arista derecha -->
+    <path d="M512 316 L774 776" fill="none" stroke="url(#arista)" stroke-width="34" stroke-linecap="round"/>
+    <!-- la cuerda: sube por la arista izquierda, cede un poco entre nodo y nodo -->
+    <path d="M250 776 Q325 717 337.3 622.7 Q412.3 563.8 424.7 469.3 Q499.6 410.5 512 316"
+          fill="none" stroke="url(#cuerda)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#brillo)"/>
+    <!-- la cordada: dos compañeros y quien llega a la cumbre -->
+    <circle cx="250" cy="776" r="13" fill="#22D9FF"/>
+    <g filter="url(#brillo)">
+      <circle cx="337.3" cy="622.7" r="27" fill="#080711" stroke="#22D9FF" stroke-width="11"/>
+      <circle cx="424.7" cy="469.3" r="27" fill="#080711" stroke="#22D9FF" stroke-width="11"/>
+    </g>
+    <circle cx="512" cy="316" r="36" fill="#F5F2FF" filter="url(#halo)"/>
+    <circle cx="512" cy="316" r="36" fill="none" stroke="#22D9FF" stroke-width="6"/>
+  </g>
+</g>
+<rect x="101.5" y="101.5" width="821" height="821" rx="184" fill="none" stroke="#A72BFF" stroke-opacity="0.35" stroke-width="3"/>
+</svg>

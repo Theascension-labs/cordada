@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cordada</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#tablero"><img class="marca-icono" src="icono.svg" alt=""><span class="marca-nombre">CORDADA</span></a>
+    <nav class="vistas" aria-label="Vistas">
+      <a href="#tablero" data-vista="tablero">Tablero</a>
+      <a href="#mis-tareas" data-vista="mis-tareas">Mis tareas</a>
+      <a href="#historial" data-vista="historial">Historial</a>
+      <a href="#tokens" data-vista="tokens" hidden>Tokens</a>
+      <a href="#clientes" data-vista="clientes">Clientes</a>
+      <a href="#repos" data-vista="repos">Repos</a>
+    </nav>
+    <div class="barra-derecha">
+      <span class="sinc" id="sinc" role="status"></span>
+      <button class="boton boton-principal" id="nueva" type="button" title="Nueva tarea (tecla N)">Nueva tarea</button>
+      <span id="campana"></span>
+      <span id="yo"></span>
+    </div>
+  </header>
+  <div class="aviso-demo" id="aviso-demo" hidden>Modo demo: son datos de ejemplo en memoria. Nada se guarda en GitHub y todo se pierde al cerrar la app.</div>
+  <main id="vista" tabindex="-1"></main>
+  <aside class="cajon" id="cajon" hidden aria-label="Detalle de la tarea"></aside>
+  <dialog class="dialogo" id="dialogo-nueva" aria-label="Nueva tarea"></dialog>
+  <dialog class="dialogo panel-ajustes" id="dialogo-ajustes" aria-label="Tu perfil y el tema"></dialog>
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+</body>
+</html>
